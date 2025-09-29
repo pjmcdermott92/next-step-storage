@@ -1,0 +1,11 @@
+import { z } from 'zod';
+
+export const customerFormSchema = z.object({
+    firstName: z.string().min(1, 'First name is required'),
+    lastName: z.string().min(1, 'Last name is required'),
+    isBusiness: z.boolean().default(false),
+    companyName: z.string().optional(),
+    phone: z.string(),
+    email: z.string(),
+    userId: z.string().optional(),
+});
